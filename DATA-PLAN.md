@@ -107,7 +107,11 @@ the runtime channel, so no direct-fetch hosts are declared.
   `expires_at` is a date rendered in America/Los_Angeles with
   remaining-days computed against the viewer's current date; the original
   expiry text from the email (e.g. "Expiring Oct 25 or as noted") is
-  shown verbatim alongside.
+  shown verbatim alongside. One exception: a "Today's Top Offer" is not
+  valid for the printed multi-day window — that slot rotates daily, so
+  its `expires_at` is stored as the email's arrival date
+  (America/Los_Angeles) even when the email prints a later date; the
+  printed text is still shown verbatim.
 
 ## Imagery
 
